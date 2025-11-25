@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title> Daniel Cró  - calculo dos ordenados</title>
+</head>
+<body>
+    <form align="center" id="frm1" action="CalcularOrdenado.html">
+        <table align="center" width="500px" border="1" height="500px">
+            <tr>
+                <th colspan="2">Calculo do ordenado</th>
+            </tr>
+            <tr>
+                <td>NºEmpregado</td>
+                <td>
+                    <input type="number" id="numeroempregado" placeholder="">
+                </td>
+            </tr>
+            <tr>
+                <td>Nome do empregado</td>
+                <td>
+                    <input type="text" pattern="[A-Za-z]" id="Nome" placeholder="">
+                </td>
+            </tr>
+            <tr>
+                <td>Nº de horas trabalhadas</td>
+                <td>
+                    <input type="number" id="horastrab" placeholder="">
+                </td>
+            </tr>
+            <tr>
+                <td>Valor Hora</td>
+                <td>
+                    <input type="number" id="valorhora" placeholder="">
+                </td>
+            </tr>
+            <tr>
+                <td>Ordenado bruto e líquido:</td>
+                <td>
+                    <p id="ordenado"></p>
+                </td>
+            </tr>
+        </table>
+        <br>
+        <input type="button" onclick="CalcularOrdenado()" value="Calcular">
+    </form>
+</body>
+</html>
+<script>
+    function CalcularOrdenado() {
+
+        var numeroempregado = document.getElementById("numeroempregado").value;
+        var nomeempregado = document.getElementById("Nome").value;
+        var horastrab = document.getElementById("horastrab").value;
+        var valorhora = document.getElementById("valorhora").value;
+        var horasextra = horastrab - 35;
+        var valorhorasextra = 0;
+        var ordenadobruto = 0;
+
+        if (horastrab > 35) {
+            valorhorasextra = horasextra * (valorhora * 1.5);
+            ordenadobruto = horastrab * valorhora + valorhorasextra;
+        }
+        else {
+            ordenadobruto = horastrab * valorhora;
+        }
+
+        var ordenadoliquido = 0;
+
+        if (ordenadobruto >= 2000) {
+            ordenadoliquido = ordenadobruto - (0.25 * ordenadobruto);
+        }
+        if (ordenadobruto >= 1000 && ordenadobruto < 2000) {
+            ordenadoliquido = ordenadobruto - (0.20 * ordenadobruto);
+        }
+        if (ordenadobruto >= 700 && ordenadobruto < 1000) {
+            ordenadoliquido = ordenadobruto - (0.15 * ordenadobruto);
+        }
+        if (ordenadobruto < 700) {
+            ordenadoliquido = ordenadobruto - (0.08 * ordenadobruto);
+        }
+
+        var depoisIRS = ordenadoliquido;
+
+        var depoissegurancasocial = depoisIRS - (0.11 * ordenadobruto);
+
+        ordenadoliquido = depoissegurancasocial;
+
+        document.getElementById("ordenado").innerHTML = "O empregado: " + nomeempregado + ", nº: " + numeroempregado + " recebe em ordenado bruto: " + ordenadobruto
+                                                        + " e em ordenado liquido: " + ordenadoliquido + ".";
+    }
+</script>
